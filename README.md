@@ -1,6 +1,6 @@
 # Contact Manager
 
-🚀 **[View Live Demo](https://your-deployed-link.com)**
+🚀 **[View Live Demo](https://www.cmapp.space/)**
 
 A full-stack, **contact management web application** built with **Spring Boot** (Java 17) on the backend and **Thymeleaf + Tailwind CSS** on the frontend. Each registered user gets a private, authenticated space to store, organize, and manage their own contacts — complete with cloud image uploads and Google sign-in.
 
