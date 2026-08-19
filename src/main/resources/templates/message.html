@@ -1,0 +1,159 @@
+<div th:if="${session.msg}" th:object="${session.msg}"
+	th:fragment="msgbox" id="toast-message"
+	th:classappend="'msg-' + *{type}"
+	class="flex items-center w-full max-w-sm p-4 rounded-lg shadow-2xl border backdrop-blur-md transition-all duration-300 hover:scale-[1.02] animate-slide-in"
+	role="alert"
+	style="background: rgba(16, 20, 32, 0.7); backdrop-filter: blur(16px) saturate(200%); -webkit-backdrop-filter: blur(16px) saturate(200%);">
+
+	<!-- Icon -->
+	<div
+		class="inline-flex items-center justify-center shrink-0 w-8 h-8 rounded-full border"
+		th:classappend="'icon-' + *{type}">
+		<!-- Success/Blue icon -->
+		<svg th:if="${type == 'blue'}" class="w-5 h-5" style="color: #60a5fa;"
+			aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+			height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round"
+				stroke-linejoin="round" stroke-width="2.5"
+				d="M5 11.917 9.724 16.5 19 7.5" />
+        </svg>
+		<!-- Success/Green icon -->
+		<svg th:if="${type == 'green'}" class="w-5 h-5"
+			style="color: #34d399;" aria-hidden="true"
+			xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+			viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round"
+				stroke-linejoin="round" stroke-width="2.5"
+				d="M5 11.917 9.724 16.5 19 7.5" />
+        </svg>
+		<!-- Error/Red icon -->
+		<svg th:if="${type == 'red'}" class="w-5 h-5" style="color: #f87171;"
+			aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+			height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round"
+				stroke-linejoin="round" stroke-width="2.5" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+		<!-- Warning/Yellow icon -->
+		<svg th:if="${type == 'yellow'}" class="w-5 h-5"
+			style="color: #fbbf24;" aria-hidden="true"
+			xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+			viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round"
+				stroke-linejoin="round" stroke-width="2.5"
+				d="M12 9v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+		<span class="sr-only">Icon</span>
+	</div>
+
+	<!-- Content -->
+	<div class="ms-3 text-sm font-medium text-gray-200 flex-1"
+		th:text="*{content}"></div>
+
+	<!-- Close Button -->
+	<button type="button"
+		class="ms-auto flex items-center justify-center rounded-lg h-8 w-8 transition-all duration-200 hover:scale-110 hover:bg-white/5 focus:outline-none"
+		style="color: rgba(156, 163, 175, 0.6); background: transparent;"
+		data-dismiss-target="#toast-message" aria-label="Close"
+		onclick="this.closest('#toast-message').style.display='none'">
+		<span class="sr-only">Close</span>
+		<svg class="w-5 h-5" aria-hidden="true"
+			xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+			viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round"
+				stroke-linejoin="round" stroke-width="2"
+				d="M6 18 17.94 6M18 18 6.06 6" />
+        </svg>
+	</button>
+
+	<!-- Subtle glow effect based on type -->
+	<div class="absolute inset-0 rounded-lg pointer-events-none opacity-50"
+		th:classappend="'glow-' + *{type}"></div>
+
+	<style>
+/* Animation */
+@keyframes slideIn {from { opacity:0;
+	transform: translateY(-20px) scale(0.95);
+}
+
+to {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+}
+.animate-slide-in {
+	animation: slideIn 0.4s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Blue theme */
+.msg-blue {
+	border-color: rgba(96, 165, 250, 0.2);
+	box-shadow: 0 0 40px -10px rgba(96, 165, 250, 0.15);
+}
+
+.msg-blue .icon-blue {
+	background: rgba(96, 165, 250, 0.15);
+	border-color: rgba(96, 165, 250, 0.2);
+}
+
+.glow-blue {
+	background: radial-gradient(circle at 20% 30%, rgba(96, 165, 250, 0.08),
+		transparent 70%);
+}
+
+/* Green theme */
+.msg-green {
+	border-color: rgba(52, 211, 153, 0.2);
+	box-shadow: 0 0 40px -10px rgba(52, 211, 153, 0.15);
+}
+
+.msg-green .icon-green {
+	background: rgba(52, 211, 153, 0.15);
+	border-color: rgba(52, 211, 153, 0.2);
+}
+
+.glow-green {
+	background: radial-gradient(circle at 20% 30%, rgba(52, 211, 153, 0.08),
+		transparent 70%);
+}
+
+/* Red theme */
+.msg-red {
+	border-color: rgba(248, 113, 113, 0.2);
+	box-shadow: 0 0 40px -10px rgba(248, 113, 113, 0.15);
+}
+
+.msg-red .icon-red {
+	background: rgba(248, 113, 113, 0.15);
+	border-color: rgba(248, 113, 113, 0.2);
+}
+
+.glow-red {
+	background: radial-gradient(circle at 20% 30%, rgba(248, 113, 113, 0.08),
+		transparent 70%);
+}
+
+/* Yellow theme */
+.msg-yellow {
+	border-color: rgba(251, 191, 36, 0.2);
+	box-shadow: 0 0 40px -10px rgba(251, 191, 36, 0.15);
+}
+
+.msg-yellow .icon-yellow {
+	background: rgba(251, 191, 36, 0.15);
+	border-color: rgba(251, 191, 36, 0.2);
+}
+
+.glow-yellow {
+	background: radial-gradient(circle at 20% 30%, rgba(251, 191, 36, 0.08),
+		transparent 70%);
+}
+
+/* Auto-dismiss after 5 seconds */
+#toast-message {
+	animation: slideIn 0.4s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+</style>
+
+<th:block th:text="${@sessionHelper.removeMessage()}"></th:block>
+</div>

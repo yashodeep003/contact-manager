@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Search - Contact Manager</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script th:src="@{'/js/contacts.js'}"></script>
+<link
+	href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+	rel="stylesheet">
+
+<!-- Font Awesome CDN -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+* {
+	font-family: 'Inter', sans-serif;
+}
+
+body {
+	background: #0b0d15;
+}
+
+.grid-bg {
+	background-image: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.04)
+		0%, transparent 40%),
+		radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.05) 0%,
+		transparent 50%);
+}
+/* Dark Glass-Morphism */
+.glass-dark {
+	background: rgba(20, 24, 36, 0.65);
+	backdrop-filter: blur(14px) saturate(180%);
+	-webkit-backdrop-filter: blur(14px) saturate(180%);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card {
+	background: rgba(16, 20, 32, 0.6);
+	backdrop-filter: blur(16px) saturate(200%);
+	-webkit-backdrop-filter: blur(16px) saturate(200%);
+	border: 1px solid rgba(255, 255, 255, 0.05);
+	transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.glass-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.4);
+	border-color: rgba(139, 92, 246, 0.3);
+	box-shadow: 0 0 30px -8px rgba(139, 92, 246, 0.15);
+}
+
+.glow-ring {
+	box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.25);
+}
+
+.gradient-text {
+	background: linear-gradient(135deg, #a78bfa, #818cf8, #60a5fa);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+}
+
+.hover-lift {
+	transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hover-lift:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.3);
+}
+
+.card-hover {
+	transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: rgba(0, 0, 0, 0.6);
+	backdrop-filter: blur(4px);
+	z-index: 35;
+	display: none;
+}
+
+.sidebar-overlay.active {
+	display: block;
+}
+
+.sidebar-transition {
+	transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Sidebar glass */
+.sidebar-glass {
+	background: rgba(11, 13, 21, 0.92);
+	backdrop-filter: blur(20px) saturate(200%);
+	-webkit-backdrop-filter: blur(20px) saturate(200%);
+	border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Stats icon glass */
+.stat-icon {
+	background: rgba(99, 102, 241, 0.12);
+	border: 1px solid rgba(99, 102, 241, 0.1);
+	transition: all 0.3s ease;
+}
+
+.glass-card:hover .stat-icon {
+	background: rgba(99, 102, 241, 0.2);
+	border-color: rgba(99, 102, 241, 0.2);
+}
+
+.stat-icon svg {
+	transition: all 0.3s ease;
+}
+
+.glass-card:hover .stat-icon svg {
+	stroke: #a78bfa;
+	transform: scale(1.05);
+}
+
+/* Custom Entrance Animations */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0; /* Starts hidden until animation triggers */
+}
+
+/* Continuous Floating Animation for Orbs */
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.05); }
+    66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+.animate-float {
+    animation: float 15s ease-in-out infinite;
+}
+
+/* Animation Delays for Staggering */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+</style>
+</head>
+<body class="grid-bg min-h-screen antialiased">
+
+	<!-- Navbar Fragment -->
+	<div th:if="${loggedInUser != null}">
+		<div th:replace="~{user/user_navbar :: user-navbar}"></div>
+	</div>
+
+	<!-- Unified Mobile Menu Toggle Button -->
+	<button
+		class="fixed top-3 left-0 z-50 md:hidden flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 p-2.5 rounded-2xl shadow-lg shadow-indigo-500/30 border-0 cursor-pointer transition-transform duration-300 hover:scale-105 active:scale-95"
+		id="global-mobile-toggle" aria-label="Open menu">
+
+		<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor"
+			viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+				stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+	</button>
+
+	<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+	<div class="pt-16 md:pt-20">
+		<!-- Sidebar -->
+		<div
+			class="sidebar-glass fixed top-0 left-0 w-64 h-full mt-14 md:mt-16 overflow-y-auto z-40 -translate-x-full sidebar-transition"
+			id="sidebar">
+			<div class="relative h-full">
+				<button
+					class="absolute top-4 right-4 text-gray-400 hover:text-white md:hidden"
+					id="close-sidebar" aria-label="Close menu">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor"
+						viewBox="0 0 24 24">
+                        <path stroke-linecap="round"
+							stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+				</button>
+				<div th:replace="~{user/sidebar :: sidebar}"></div>
+			</div>
+		</div>
+
+		<!-- Main Content -->
+		<div
+			class="px-4 sm:px-6 md:px-8 py-4 md:py-6 md:ml-64 transition-all duration-300 relative overflow-hidden"
+			id="main-content">
+            
+            <!-- Decorative orbs -->
+			<div class="absolute top-10 -left-16 w-72 h-72 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none animate-float"></div>
+			<div class="absolute bottom-10 -right-10 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none animate-float" style="animation-delay: -5s;"></div>
+
+			<!-- Welcome Banner -->
+			<div
+				class="animate-fade-in-up glass-dark rounded-2xl glow-ring overflow-hidden border border-white/5 shadow-2xl p-5 sm:p-6 md:p-8 mb-6 hover-lift relative z-10">
+				<div
+					class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+					<div>
+						<h1 class="text-xl sm:text-2xl md:text-3xl font-bold mb-1">
+							<span class="text-white">Result based on your search</span>
+						</h1>
+						<p class="text-gray-400 text-sm sm:text-base mt-1">Search page
+						</p>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="animate-fade-in-up delay-100 searched_contacts_box relative z-10">
+				<!-- Table Controls -->
+				<form th:action="@{/user/contacts/search}" method="get">
+					<input type="hidden" name="action" th:value="${loggedInUser.name}" />
+					<div
+						class="flex flex-col sm:flex-row items-start sm:items-center justify-start gap-2 sm:gap-3 p-3 sm:p-4 border-b border-white/5">
+						<div class="w-full sm:w-auto flex items-center gap-2">
+
+							<!-- dropdown as Select - Full Glass Style -->
+							<select id="actionDropdown" name="field"
+								class="z-10 w-32 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-400 appearance-none cursor-pointer transition-all duration-300 hover:text-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+								style="background: rgba(20, 24, 36, 0.9); backdrop-filter: blur(16px) saturate(200%); -webkit-backdrop-filter: blur(16px) saturate(200%); border: 1px solid rgba(255, 255, 255, 0.06);">
+
+								<option value="" disabled selected
+									class="bg-[#141824] text-gray-400">Search by ↓</option>
+								<option value="name" selected
+									class="bg-[#141824] text-gray-200 hover:bg-white/5">👤
+									Name</option>
+								<option value="phoneNo"
+									class="bg-[#141824] text-gray-200 hover:bg-white/5">📞
+									Number</option>
+								<option value="email"
+									class="bg-[#141824] text-gray-200 hover:bg-white/5">📧
+									Email</option>
+
+							</select>
+						</div>
+
+						<div class="relative w-full sm:w-auto">
+							<div
+								class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+								<svg class="w-3 h-3 sm:w-4 sm:h-4 text-gray-500"
+									aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+									width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                <path stroke="currentColor"
+										stroke-linecap="round" stroke-width="2"
+										d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+                            </svg>
+							</div>
+							<!--Search Contact  -->
+							<input type="text" id="input-group-1" name="keyword"
+								class="w-full sm:max-w-64 md:max-w-80 lg:max-w-96 pl-8 sm:pl-9 pr-3 py-2 rounded-lg text-gray-200 placeholder:text-gray-500 text-xs sm:text-sm transition-all duration-300 touch-target focus:ring-2 focus:ring-indigo-500/50"
+								style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(4px);"
+								placeholder="Search contacts...">
+						</div>
+
+						<button type="submit"
+							class="px-4 sm:px-5 py-2 rounded-lg text-white text-xs sm:text-sm font-medium transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:ring-offset-2 focus:ring-offset-transparent whitespace-nowrap"
+							style="background: linear-gradient(135deg, #818cf8, #a78bfa); box-shadow: 0 4px 15px rgba(129, 140, 248, 0.3);">
+							Search</button>
+					</div>
+
+				</form>
+
+				<div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm text-left text-gray-300">
+                        <thead
+                            class="text-gray-400 text-[10px] sm:text-xs uppercase tracking-wider"
+                            style="background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid rgba(255, 255, 255, 0.05); border-top: 1px solid rgba(255, 255, 255, 0.05);">
+                            <tr>
+                                <th scope="col"
+                                    class="px-3 sm:px-6 py-2 sm:py-3 font-medium whitespace-nowrap">Name</th>
+                                <th scope="col"
+                                    class="px-3 sm:px-6 py-2 sm:py-3 font-medium whitespace-nowrap">Number</th>
+                                <th scope="col"
+                                    class="px-3 sm:px-6 py-2 sm:py-3 font-medium whitespace-nowrap text-center">Links</th>
+                                <th scope="col"
+                                    class="px-3 sm:px-6 py-2 sm:py-3 font-medium whitespace-nowrap text-center">Fav</th>
+                                <th scope="col"
+                                    class="px-3 sm:px-6 py-2 sm:py-3 font-medium whitespace-nowrap">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Row 1 -->
+                            <tr
+                                class="border-b border-white/5 hover:bg-white/[0.05] transition-colors duration-300 group"
+                                th:object="${c}" th:each="c: ${pageContact}">
+
+                                <th scope="row"
+                                    class="flex items-center px-2 sm:px-6 py-2 sm:py-4 whitespace-nowrap">
+                                    <img
+                                    onerror="this.src='https://stock.adobe.com/search?k=default+profile'"
+                                    class="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 rounded-full border-2 border-white/5 group-hover:border-indigo-400/30 group-hover:scale-105 transition-all duration-300"
+                                    th:src="*{pic}" alt="Profile Image">
+                                    <div class="ps-2 sm:ps-3">
+                                        <div
+                                            class="text-[11px] sm:text-sm md:text-base font-semibold text-white group-hover:text-indigo-300 transition-colors"
+                                            th:text="*{name}"></div>
+                                        <div
+                                            class="text-[9px] sm:text-xs md:text-sm text-gray-400 truncate max-w-[80px] sm:max-w-none"
+                                            th:text="*{email}"></div>
+                                    </div>
+                                </th>
+                                <td
+                                    class="px-2 sm:px-6 py-2 sm:py-4 text-[10px] sm:text-sm text-gray-300 whitespace-nowrap">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-6 h-6 rounded-md bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20 group-hover:bg-indigo-500/20 transition-colors">
+                                            <i class="fa-solid fa-phone text-indigo-400 text-[10px]"></i>
+                                        </div>
+                                        <span th:text="*{phoneNo}"></span>
+                                    </div>
+                                </td>
+
+                                <td class="px-2 sm:px-6 py-2 sm:py-4 text-center">
+                                    <a th:href="@{*{linkedInLink}}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/5 hover:bg-blue-500/20 hover:text-blue-400 text-gray-400 transition-all duration-300 border border-white/5 hover:border-blue-500/30 hover:-translate-y-0.5"> 
+                                        <i class="fa-solid fa-link text-sm"></i>
+                                    </a>
+                                </td>
+
+                                <td class="px-2 sm:px-6 py-2 sm:py-4 text-center">
+                                    <div th:if="*{fav}" class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-yellow-500/10 border border-yellow-500/20 transition-transform duration-300 group-hover:scale-110">
+                                        <i class="fas fa-star text-yellow-400 text-sm drop-shadow-[0_0_8px_rgba(250,204,21,0.5)]"></i>
+                                    </div>
+                                </td>
+
+                                <td class="px-2 sm:px-6 py-2 sm:py-4">
+                                    <div class="flex items-center gap-2 sm:gap-3">
+                                        <button th:data-id="${c.contactID}"
+                                            th:onclick="loadContactData(this.getAttribute('data-id'))"
+                                            class="text-indigo-400 hover:text-indigo-300 hover:scale-110 transition-all duration-300 touch-target inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-white/5 border border-transparent hover:border-indigo-500/30"
+                                            title="View">
+                                            <i class="fa-regular fa-eye text-white/70 hover:text-white text-sm"></i>
+                                        </button>
+                                        <a href="#"
+                                            class="text-red-400 hover:text-red-300 hover:scale-110 transition-all duration-300 touch-target inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-red-500/10 border border-transparent hover:border-red-500/30"
+                                            title="Delete"> 
+                                            <i class="fa-solid fa-trash text-white/70 hover:text-red-400 text-sm"></i>
+                                        </a> 
+                                        <a href="#"
+                                            class="text-blue-400 hover:text-blue-300 hover:scale-110 transition-all duration-300 touch-target inline-flex items-center justify-center w-8 h-8 rounded-lg hover:bg-blue-500/10 border border-transparent hover:border-blue-500/30"
+                                            title="Edit"> 
+                                            <i class="fa-solid fa-pen-to-square text-white/70 hover:text-blue-400 text-sm"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+			</div>
+
+			<br>
+			<!-- Previous Button -->
+			<a th:href="@{/user/contacts}" class="inline-block animate-fade-in-up delay-200 relative z-10">
+				<button
+					class="w-32 flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-400 appearance-none cursor-pointer transition-all duration-300 hover:text-indigo-300 hover:border-indigo-500/40 hover:-translate-x-1 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+					style="background: rgba(20, 24, 36, 0.9); backdrop-filter: blur(16px) saturate(200%); -webkit-backdrop-filter: blur(16px) saturate(200%); border: 1px solid rgba(255, 255, 255, 0.06);">
+					<i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+			</a>
+
+
+			<div th:replace="~{user/view_contact :: contact}"></div>
+		</div>
+
+
+
+	</div>
+
+	<script>
+         
+
+        // ========== SIDEBAR MOBILE MENU LOGIC ==========
+        const globalToggle = document.getElementById('global-mobile-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const closeSidebarBtn = document.getElementById('close-sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        function openSidebar() {
+            if (sidebar) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                if (overlay) overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeSidebar() {
+            if (sidebar) {
+                sidebar.classList.remove('translate-x-0');
+                sidebar.classList.add('-translate-x-full');
+                if (overlay) overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Event listeners for mobile menu
+        if (globalToggle) {
+            globalToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (sidebar && sidebar.classList.contains('translate-x-0')) {
+                    closeSidebar();
+                } else {
+                    openSidebar();
+                }
+            });
+        }
+
+        if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
+        if (overlay) overlay.addEventListener('click', closeSidebar);
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                if (sidebar) {
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+                }
+                if (overlay) overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            } else {
+                if (window.innerWidth < 768) {
+                    if (sidebar && sidebar.classList.contains('translate-x-0') && !overlay.classList.contains('active')) {
+                        closeSidebar();
+                    } else if (sidebar && !sidebar.classList.contains('-translate-x-full') && !overlay.classList.contains('active')) {
+                        closeSidebar();
+                    }
+                }
+            }
+        });
+
+        // Initial state based on screen size
+        function initSidebarState() {
+            if (window.innerWidth >= 768) {
+                if (sidebar) {
+                    sidebar.classList.remove('-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+                }
+                if (overlay) overlay.classList.remove('active');
+            } else {
+                if (sidebar) {
+                    sidebar.classList.remove('translate-x-0');
+                    sidebar.classList.add('-translate-x-full');
+                }
+                if (overlay) overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+        initSidebarState();
+
+        // Close sidebar when clicking any link inside sidebar on mobile
+        document.querySelectorAll('#sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 768) {
+                    closeSidebar();
+                }
+            });
+        });
+        
+        // Global toggleMobileMenu function for navbar compatibility
+        window.toggleMobileMenu = function() {
+            var menu = document.getElementById('navbar-sticky');
+            if (menu) {
+                menu.classList.toggle('hidden');
+            }
+        };
+
+        // Ensure navbar's own mobile button works
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarMenuBtn = document.getElementById('mobile-menu-button');
+            const navbarMenu = document.getElementById('navbar-sticky');
+            if (navbarMenuBtn && navbarMenu) {
+                const newBtn = navbarMenuBtn.cloneNode(true);
+                navbarMenuBtn.parentNode.replaceChild(newBtn, navbarMenuBtn);
+                newBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (navbarMenu) {
+                        navbarMenu.classList.toggle('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

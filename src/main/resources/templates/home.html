@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <link th:href="@{/css/output.css}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <title>Contact Manager - Organize Your Network</title>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Fullscreen Background Image with Overlay */
+        .hero-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Dark Gradient Overlay - Makes text readable */
+        .hero-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                linear-gradient(180deg, 
+                    rgba(7, 9, 15, 0.92) 0%, 
+                    rgba(7, 9, 15, 0.85) 30%,
+                    rgba(7, 9, 15, 0.75) 60%,
+                    rgba(7, 9, 15, 0.85) 100%
+                );
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        /* Alternative: Subtle pattern overlay for texture */
+        .pattern-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(129, 140, 248, 0.06) 0%, transparent 60%),
+                radial-gradient(circle at 80% 70%, rgba(167, 139, 250, 0.06) 0%, transparent 60%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23818cf8' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa, #818cf8, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 300% 300%;
+            animation: gradient-shift 6s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glass Morphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-hover {
+            transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(129, 140, 248, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+        }
+
+        /* Animated Orbs - Lighter to blend with bg */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.2;
+            pointer-events: none;
+            animation: float 10s ease-in-out infinite;
+            z-index: 0;
+        }
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: #818cf8;
+            top: -150px;
+            right: -150px;
+            animation-delay: 0s;
+        }
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: #a78bfa;
+            bottom: -100px;
+            left: -100px;
+            animation-delay: -4s;
+        }
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: #34d399;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -7s;
+            opacity: 0.1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -40px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        /* Custom Entrance Animations */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0; /* Starts hidden until animation triggers */
+        }
+
+        /* Animation Delays for Staggering */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+
+        /* Feature Icons */
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.15), rgba(167, 139, 250, 0.15));
+            border: 1px solid rgba(129, 140, 248, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Button Glow */
+        .btn-primary {
+            background: linear-gradient(135deg, #818cf8, #a78bfa);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(129, 140, 248, 0.4);
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+        }
+        .btn-primary:hover::after {
+            left: 100%;
+        }
+
+        /* Stats Counter */
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Ensure content is above background */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #818cf8;
+            border-radius: 3px;
+        }
+
+        /* Navbar background adjustment - more transparent */
+        .navbar-glass {
+            background: rgba(7, 9, 15, 0.5) !important;
+            backdrop-filter: blur(16px) !important;
+            -webkit-backdrop-filter: blur(16px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+
+        /* Responsive text adjustments */
+        @media (max-width: 640px) {
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background Image Layer -->
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="pattern-overlay"></div>
+
+    <!-- Animated Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper">
+
+        <!-- Navbar -->
+        <div th:if="${loggedInUser == null}">
+            <div th:replace="~{navbar :: navbar}" class="navbar-glass"></div>
+        </div>
+        <div th:if="${loggedInUser != null}">
+            <div th:replace="~{user/user_navbar :: user-navbar}" class="navbar-glass"></div>
+        </div>
+
+        <!-- Main Content -->
+        <main>
+            
+            <!-- Hero Section -->
+            <section class="max-w-6xl mx-auto px-4 pt-28 pb-20 text-center">
+                <div class="animate-fade-in-up inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-indigo-300 mb-6 border border-indigo-500/10">
+                    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                    🚀 Organize Smarter
+                </div>
+                
+                <h1 class="animate-fade-in-up delay-100 text-5xl sm:text-6xl md:text-7xl font-extrabold leading-tight mb-4">
+                    <span class="text-white drop-shadow-lg">Contact</span>
+                    <span class="gradient-text drop-shadow-lg">Manager</span>
+                </h1>
+                
+                <p class="animate-fade-in-up delay-200 text-gray-300 text-lg sm:text-xl max-w-2xl mx-auto mb-8 leading-relaxed drop-shadow-md">
+                    The elegant way to organize, manage, and grow your professional network. 
+                    <span class="text-white transition-colors duration-500 hover:text-indigo-300 cursor-default">All in one place.</span>
+                </p>
+                
+                <div class="animate-fade-in-up delay-300 flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a th:href="@{/signup}" class="btn-primary px-8 py-4 rounded-xl text-white font-semibold text-sm tracking-wide shadow-lg shadow-indigo-500/20 hover:scale-105 transition-transform duration-300">
+                        Get Started Free →
+                    </a>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="max-w-6xl mx-auto px-4 mb-20">
+                <div class="animate-fade-in-up delay-200 text-center mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-3 drop-shadow-lg">
+                        Everything you need to 
+                        <span class="gradient-text">manage contacts</span>
+                    </h2>
+                    <p class="text-gray-300 max-w-xl mx-auto drop-shadow-md">
+                        Powerful features designed to help you build and maintain meaningful connections.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Feature 1 -->
+                    <div class="animate-fade-in-up delay-100 group glass rounded-2xl p-8 glass-hover text-left shadow-xl">
+                        <div class="feature-icon mb-4 group-hover:scale-110 group-hover:-rotate-12">📇</div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Smart Organization</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Group contacts by company, category, or custom tags. Find anyone in seconds.
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 2 -->
+                    <div class="animate-fade-in-up delay-200 group glass rounded-2xl p-8 glass-hover text-left shadow-xl">
+                        <div class="feature-icon mb-4 group-hover:scale-110 group-hover:rotate-12">🔍</div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Instant Search</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Powerful search that works across names, companies, emails, and notes.
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 3 -->
+                    <div class="animate-fade-in-up delay-300 group glass rounded-2xl p-8 glass-hover text-left shadow-xl">
+                        <div class="feature-icon mb-4 group-hover:scale-110 group-hover:-rotate-12">⭐</div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Favorites & Priority</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Star important contacts and never lose track of your key relationships.
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 4 -->
+                    <div class="animate-fade-in-up delay-400 group glass rounded-2xl p-8 glass-hover text-left shadow-xl">
+                        <div class="feature-icon mb-4 group-hover:scale-110 group-hover:rotate-12">📱</div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Mobile Ready</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Access your contacts from anywhere. Fully responsive design.
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 5 -->
+                    <div class="animate-fade-in-up delay-500 group glass rounded-2xl p-8 glass-hover text-left shadow-xl">
+                        <div class="feature-icon mb-4 group-hover:scale-110 group-hover:-rotate-12">🔒</div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Secure & Private</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Your data is encrypted and private. We never share your contacts.
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 6 -->
+                    <div class="animate-fade-in-up delay-600 group glass rounded-2xl p-8 glass-hover text-left shadow-xl">
+                        <div class="feature-icon mb-4 group-hover:scale-110 group-hover:rotate-12">⚡</div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Lightning Fast</h3>
+                        <p class="text-gray-300 text-sm leading-relaxed">
+                            Optimized for speed. Search and access your contacts in milliseconds.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="animate-fade-in-up delay-300 max-w-4xl mx-auto px-4 mb-20">
+                <div class="glass rounded-3xl p-10 text-center border border-indigo-500/10 relative overflow-hidden shadow-2xl hover:shadow-indigo-500/20 transition-all duration-500 group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-transparent opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <h2 class="text-3xl font-bold text-white mb-3 drop-shadow-lg">
+                            Ready to organize your 
+                            <span class="gradient-text">network?</span>
+                        </h2>
+                        <p class="text-gray-300 mb-6 max-w-lg mx-auto drop-shadow-md">
+                            Join thousands of professionals who trust Contact Manager.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a th:href="@{/signup}" class="btn-primary px-8 py-3.5 rounded-xl text-white font-semibold shadow-lg shadow-indigo-500/20 hover:scale-105 transition-transform duration-300">
+                                Start Free Trial
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="border-t border-white/5 py-8 animate-fade-in-up delay-500">
+                <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+                    <span>© 2026 Contact Manager. All rights reserved.</span>
+                    
+                    <div class="flex gap-6">
+                        <a href="https://github.com/yashodeep003" class="hover:text-indigo-400 transition-colors duration-300">GitHub</a>
+                        <a href="https://www.linkedin.com/in/yashodeep-badge" class="hover:text-indigo-400 transition-colors duration-300">LinkedIn</a>
+                    
+                        <br>
+                 
+                    </div>
+                </div>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const btn = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('navbar-sticky');
+            if (btn && menu) {
+                btn.addEventListener('click', function() {
+                    menu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

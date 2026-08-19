@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <link th:href="@{/css/output.css}" rel="stylesheet">
+ 
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>About - Contact Manager</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0d15;
+        }
+        /* Dark Glass-Morphism */
+        .glass-dark {
+            background: rgba(20, 24, 36, 0.65);
+            backdrop-filter: blur(14px) saturate(180%);
+            -webkit-backdrop-filter: blur(14px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .glass-card {
+            background: rgba(16, 20, 32, 0.6);
+            backdrop-filter: blur(16px) saturate(200%);
+            -webkit-backdrop-filter: blur(16px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-ring {
+            box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.25);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa, #818cf8, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .grid-bg {
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.04) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+        }
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+        }
+        .feature-item {
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            transform: translateX(4px);
+            color: #a78bfa;
+        }
+    </style>
+</head>
+<body class="grid-bg min-h-screen antialiased text-gray-200">
+
+    <!-- Navbar based on login status -->
+    <!-- FIXED: Using explicit null checks -->
+    <div th:if="${loggedInUser == null}">
+        <div th:replace="~{navbar :: navbar}"></div>
+    </div>
+    
+    <div th:if="${loggedInUser != null}">
+        <div th:replace="~{user/user_navbar :: user-navbar}"></div>
+    </div>
+    
+    <!-- Main content -->
+    <div class="pt-20 sm:pt-24 pb-12 px-4 sm:px-6 relative overflow-hidden">
+        <!-- Decorative orbs -->
+        <div class="absolute top-20 -left-16 w-72 h-72 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-10 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-400/5 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="container mx-auto max-w-4xl relative z-10">
+            <!-- Page Header -->
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 bg-white/5 text-indigo-300 text-xs font-semibold px-3 py-1 rounded-full border border-white/5 mb-4">
+                    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+                    About Us
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-bold mb-3">
+                    <span class="text-white">About</span>
+                    <span class="gradient-text">Contact Manager</span>
+                </h1>
+                <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
+                    Learn more about our mission and how we're helping people manage their connections better.
+                </p>
+            </div>
+            
+            <!-- About Content -->
+            <div class="glass-dark rounded-2xl glow-ring overflow-hidden border border-white/5 shadow-2xl hover-lift">
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h2 class="text-xl font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="w-1 h-6 bg-gradient-to-b from-indigo-400 to-purple-400 rounded-full"></span>
+                            Our Mission
+                        </h2>
+                        <p class="text-gray-300 leading-relaxed">
+                            At Contact Manager, we believe that managing your professional and personal connections shouldn't be complicated. Our mission is to provide a simple, secure, and powerful platform that helps you organize, nurture, and grow your network effortlessly.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-xl font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="w-1 h-6 bg-gradient-to-b from-indigo-400 to-purple-400 rounded-full"></span>
+                            Why Choose Us?
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="feature-item flex items-start space-x-3 p-2 rounded-lg transition-all duration-300">
+                                <svg class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">Easy to use interface</span>
+                            </div>
+                            <div class="feature-item flex items-start space-x-3 p-2 rounded-lg transition-all duration-300">
+                                <svg class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">Enterprise-grade security</span>
+                            </div>
+                            <div class="feature-item flex items-start space-x-3 p-2 rounded-lg transition-all duration-300">
+                                <svg class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">24/7 customer support</span>
+                            </div>
+                            <div class="feature-item flex items-start space-x-3 p-2 rounded-lg transition-all duration-300">
+                                <svg class="w-5 h-5 text-emerald-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">Regular updates & improvements</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-xl font-semibold text-white mb-3 flex items-center gap-2">
+                            <span class="w-1 h-6 bg-gradient-to-b from-indigo-400 to-purple-400 rounded-full"></span>
+                            Our Story
+                        </h2>
+                        <p class="text-gray-300 leading-relaxed">
+                            Founded in 2024, Contact Manager started with a simple idea: everyone deserves a better way to manage their contacts. We've grown into a trusted platform used by thousands of individuals and businesses worldwide, helping them stay connected and organized.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Global toggle function for navbar menu
+        window.toggleMobileMenu = function() {
+            var menu = document.getElementById('navbar-sticky');
+            if (menu) {
+                menu.classList.toggle('hidden');
+            }
+        };
+        
+        // Ensure mobile menu button works
+        document.addEventListener('DOMContentLoaded', function() {
+            var menuBtn = document.getElementById('mobile-menu-button');
+            var menu = document.getElementById('navbar-sticky');
+            if (menuBtn && menu) {
+                var newBtn = menuBtn.cloneNode(true);
+                menuBtn.parentNode.replaceChild(newBtn, menuBtn);
+                newBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    menu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Dashboard - Contact Manager</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link
+	href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+
+
+<script
+	src="https://cdn.jsdelivr.net/npm/flowbite@2.5.1/dist/flowbite.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<link
+	href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+	rel="stylesheet">
+
+
+
+
+<style>
+        * { font-family: 'Inter', sans-serif; }
+        .sidebar-transition { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0; 
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+        .animate-float { animation: float 15s ease-in-out infinite; }
+        
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+    </style>
+</head>
+<body class="bg-[#0b0d15] min-h-screen antialiased overflow-x-hidden"
+	style="background-image: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.04) 0%, transparent 40%), radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);">
+
+	<!-- Navbar Fragment -->
+	<div th:if="${loggedInUser != null}">
+		<div th:replace="~{user/user_navbar :: user-navbar}"></div>
+	</div>
+
+<!-- Mobile Menu Toggle -->
+<button
+    class="fixed left-0 top-[68px] sm:top-[72px] w-10 h-10 z-50 bg-gradient-to-r from-indigo-500 to-purple-600 p-2.5 rounded-xl shadow-lg shadow-indigo-500/30 md:hidden flex items-center justify-center ml-3 cursor-pointer hover:scale-105 transition-transform"
+    id="global-mobile-toggle">
+    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+    </svg>
+</button>
+
+	<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-35 hidden"
+		id="sidebar-overlay"></div>
+
+	<div class="pt-14 sm:pt-16 md:pt-20">
+		<!-- Sidebar -->
+		<div
+			class="fixed top-0 left-0 w-72 sm:w-64 h-full mt-14 sm:mt-16 overflow-y-auto z-40 -translate-x-full md:translate-x-0 sidebar-transition"
+			style="background: rgba(11, 13, 21, 0.92); backdrop-filter: blur(20px) saturate(200%); border-right: 1px solid rgba(255, 255, 255, 0.05);"
+			id="sidebar">
+			<div class="relative h-full">
+				<button
+					class="absolute top-3 right-3 text-gray-400 hover:text-white md:hidden p-2"
+					id="close-sidebar">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor"
+						viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round"
+							stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+				</button>
+				<div th:replace="~{user/sidebar :: sidebar}"></div>
+			</div>
+		</div>
+
+		<!-- Main Content -->
+		<div
+			class="px-4 sm:px-6 lg:px-8 py-6 md:ml-64 transition-all duration-300 max-w-full relative overflow-hidden"
+			id="main-content">
+
+			<!-- Decorative Orbs -->
+			<div
+				class="absolute top-10 -left-16 w-72 h-72 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none animate-float"></div>
+			<div
+				class="absolute bottom-10 -right-10 w-80 h-80 bg-purple-600/10 rounded-full blur-3xl pointer-events-none animate-float"
+				style="animation-delay: -5s;"></div>
+
+			<!-- Page Header -->
+			<div
+				class="animate-fade-in-up mb-8 relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mt-6 md:mt-0">
+				<div class="w-full sm:w-auto text-center sm:text-left">
+					<h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
+						Welcome back, <span
+							class="bg-gradient-to-r from-purple-400 via-indigo-400 to-blue-400 bg-clip-text text-transparent"
+							th:text="${loggedInUser.name}">User</span>!
+					</h1>
+					<p class="text-gray-400 text-sm mt-2">Here is a quick overview
+						of your network.</p>
+				</div>
+
+				<!-- Date Widget -->
+				<div
+					class="glass-dark rounded-xl px-4 py-2 text-center border border-white/5 hover:border-indigo-500/30 transition-colors duration-500 w-full sm:w-auto"
+					style="background: rgba(16, 20, 32, 0.6); backdrop-filter: blur(16px);">
+					<p
+						class="text-xs text-gray-400 flex items-center justify-center gap-2">
+						<span class="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-pulse"></span>
+						Today's Date
+					</p>
+					<p class="font-semibold text-sm sm:text-base text-white mt-0.5"
+						id="currentDate"></p>
+				</div>
+			</div>
+
+			<!-- Metrics Grid -->
+			<div
+				class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-8 relative z-10">
+
+				<!-- Total Contacts Card -->
+				<div
+					class="animate-fade-in-up delay-100 rounded-2xl p-5 sm:p-6 shadow-xl w-full"
+					style="background: rgba(16, 20, 32, 0.6); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05);">
+					<div class="flex items-center justify-between">
+						<div>
+							<p
+								class="text-gray-400 text-xs sm:text-sm font-medium uppercase tracking-wider mb-1">Total
+								Contacts</p>
+							<h2 class="text-3xl sm:text-4xl font-bold text-white"
+								th:text="${totalContacts}">0</h2>
+						</div>
+						<div
+							class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
+							<i class="fa-solid fa-users text-xl sm:text-2xl text-indigo-400"></i>
+						</div>
+					</div>
+					<div class="mt-4 pt-4 border-t border-white/5">
+						<a th:href="@{/user/contacts/contact_list}"
+							class="text-indigo-400 hover:text-indigo-300 text-xs sm:text-sm font-medium flex items-center gap-2 transition-colors w-max">
+							View all contacts <i
+							class="fa-solid fa-arrow-right text-[10px] sm:text-xs"></i>
+						</a>
+					</div>
+				</div>
+
+				<!-- Favorite Contacts Card -->
+				<div
+					class="animate-fade-in-up delay-200 rounded-2xl p-5 sm:p-6 shadow-xl w-full"
+					style="background: rgba(16, 20, 32, 0.6); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05);">
+					<div class="flex items-center justify-between">
+						<div>
+							<p
+								class="text-gray-400 text-xs sm:text-sm font-medium uppercase tracking-wider mb-1">Favorites</p>
+							<h2 class="text-3xl sm:text-4xl font-bold text-white"
+								th:text="${favoriteContactsCount}">0</h2>
+						</div>
+						<div
+							class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-yellow-500/10 flex items-center justify-center border border-yellow-500/20">
+							<i
+								class="fa-solid fa-star text-xl sm:text-2xl text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.5)]"></i>
+						</div>
+					</div>
+					<div class="mt-4 pt-4 border-t border-white/5">
+						<span class="text-gray-400 text-xs sm:text-sm">Your most
+							important connections</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Quick Actions Section -->
+			<div class="animate-fade-in-up delay-200 relative z-10">
+				<h3 class="text-lg sm:text-xl font-bold text-white mb-4">Quick
+					Actions</h3>
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+
+					<a th:href="@{/user/contacts/add}"
+						class="group rounded-2xl p-4 sm:p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-indigo-500/20 flex flex-row items-center gap-4 cursor-pointer w-full"
+						style="background: rgba(16, 20, 32, 0.6); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05);">
+						<div
+							class="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 rounded-full bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+							<i
+								class="fa-solid fa-user-plus text-blue-400 text-sm sm:text-base"></i>
+						</div>
+						<div class="flex-1">
+							<h4
+								class="text-sm sm:text-base text-white font-semibold group-hover:text-blue-300 transition-colors">Add
+								New Contact</h4>
+							<p class="text-gray-400 text-[10px] sm:text-xs mt-0.5 sm:mt-1">Create
+								a new entry in your address book</p>
+						</div>
+					</a>
+
+					<!-- Quick Search Form -->
+					<div class="rounded-2xl p-4 sm:p-5 w-full"
+						style="background: rgba(16, 20, 32, 0.6); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.05);">
+						<form th:action="@{/user/contacts/search}" method="get"
+							class="flex w-full h-full items-center">
+							<input type="hidden" name="action"
+								th:value="${loggedInUser.name}" /> <input type="hidden"
+								name="field" value="name" />
+							<div class="relative w-full">
+								<div
+									class="absolute inset-y-0 left-0 flex items-center pl-3 sm:pl-4 pointer-events-none">
+									<i
+										class="fa-solid fa-magnifying-glass text-gray-500 text-xs sm:text-sm"></i>
+								</div>
+								<input type="text" name="keyword" required
+									class="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 rounded-xl text-gray-200 placeholder:text-gray-500 text-xs sm:text-sm transition-all focus:ring-2 focus:ring-indigo-500/50 outline-none"
+									style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.06);"
+									placeholder="Quick search by name...">
+							</div>
+						</form>
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<script>
+        // Set current date
+        const today = new Date();
+        const dateElement = document.getElementById('currentDate');
+        if (dateElement) {
+            dateElement.textContent = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // ==========================================
+        // 1. Sidebar Toggle Logic (Purple Button)
+        // ==========================================
+        const globalToggle = document.getElementById('global-mobile-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const closeSidebarBtn = document.getElementById('close-sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        function openSidebar() {
+            if (sidebar) {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                if (overlay) overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        function closeSidebar() {
+            if (sidebar) {
+                sidebar.classList.remove('translate-x-0');
+                sidebar.classList.add('-translate-x-full');
+                if (overlay) overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        if (globalToggle) {
+            globalToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (sidebar && sidebar.classList.contains('translate-x-0')) closeSidebar();
+                else openSidebar();
+            });
+        }
+        if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
+        if (overlay) overlay.addEventListener('click', closeSidebar);
+        
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                if (sidebar) sidebar.classList.remove('-translate-x-full', 'translate-x-0');
+                if (overlay) overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ==========================================
+        // 2. Navbar Toggle Logic (Right Menu)
+        // ==========================================
+        window.toggleMobileMenu = function() {
+            var menu = document.getElementById('navbar-sticky');
+            if (menu) {
+                menu.classList.toggle('hidden');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarMenuBtn = document.getElementById('mobile-menu-button');
+            const navbarMenu = document.getElementById('navbar-sticky');
+            
+            if (navbarMenuBtn && navbarMenu) {
+                // Clone the button to strip any old event listeners that might conflict
+                const newBtn = navbarMenuBtn.cloneNode(true);
+                navbarMenuBtn.parentNode.replaceChild(newBtn, navbarMenuBtn);
+                
+                newBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    navbarMenu.classList.toggle('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

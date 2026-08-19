@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sign In Error</title>
+    <!-- Tailwind CSS v3 + Inter Font for clean typography -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Add custom config to extend defaults (optional, adds smoothness) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'sans-serif'],
+                    },
+                    animation: {
+                        'gentle-pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(12px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter for modern, clean look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* subtle background texture & smooth rendering */
+        body {
+            background: linear-gradient(125deg, #fef2f2 0%, #fff5f5 45%, #ffffff 100%);
+        }
+        /* Optional smooth focus ring & better readability */
+        .focus-ring:focus {
+            outline: none;
+            ring: 2px solid #ef4444;
+        }
+        /* any custom simple additional styles */
+        .error-symbol {
+            filter: drop-shadow(0 4px 6px rgba(220, 38, 38, 0.15));
+        }
+        /* fix alignment: ensure card container is properly centered and all internal elements respect layout */
+        .align-fix {
+            /* ensures no unexpected margin collapsing issues */
+            isolation: isolate;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex items-center justify-center p-4 md:p-6 m-0">
+
+    <!-- MAIN CONTAINER: Centered card with proper alignment - everything is now inside this container -->
+    <div class="w-full max-w-md mx-auto animate-[fadeInUp_0.4s_ease-out] align-fix">
+        
+        <!-- Card: clean, subtle, focused on error message only, with proper structure -->
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border border-red-100 overflow-hidden">
+            
+            <!-- Top accent: thin red gradient line (just for elegant error vibe) -->
+            <div class="h-1.5 bg-gradient-to-r from-red-500 via-rose-400 to-red-500 w-full"></div>
+            
+            <!-- Card content: all elements perfectly aligned center and left where needed -->
+            <div class="p-6 md:p-8 text-center">
+                
+                <!-- Error icon: clear visual indicator, centered properly -->
+                <div class="flex justify-center mb-5">
+                    <div class="relative">
+                        <!-- background soft pulse (subtle, not intrusive) -->
+                        <div class="absolute inset-0 rounded-full bg-red-100 opacity-50 animate-ping" style="animation-duration: 1.8s;"></div>
+                        <div class="relative bg-red-50 rounded-full p-4 shadow-md error-symbol">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Error Heading - centered -->
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800 tracking-tight mb-2">
+                    Sign in failed
+                </h1>
+                
+                <!-- Status Badge: simple error indicator centered inline -->
+                <div class="inline-flex items-center justify-center gap-2 px-3 py-1 bg-red-100 rounded-full text-red-700 text-xs font-semibold uppercase tracking-wide mb-5">
+                    <span class="w-1.5 h-1.5 bg-red-600 rounded-full"></span>
+                    Authentication error
+                </div>
+                
+                <!-- Primary Error Message (clear, actionable, yet concise) - left aligned text but container centered -->
+                <div class="bg-red-50 border-l-4 border-red-500 rounded-xl p-5 text-left shadow-sm mb-6">
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 mt-0.5">
+                            <svg class="h-5 w-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-red-800 font-medium text-base md:text-lg">
+                                Incorrect email or password.
+                            </p>
+                            <p class="text-red-700 text-sm mt-1 leading-relaxed">
+                                The credentials you entered do not match any account in our system. Please double‑check and try again.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Back to Login link - centered properly with consistent spacing -->
+                <div class="text-center">
+                    <a href="/signin" class="inline-flex items-center justify-center px-6 py-2.5 bg-white border border-red-300 rounded-xl text-red-600 font-medium text-sm transition-all duration-200 hover:bg-red-50 hover:border-red-400 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 shadow-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path>
+                        </svg>
+                        Back To Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

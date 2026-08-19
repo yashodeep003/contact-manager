@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<!-- Add this to your <head> section -->
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+	/* Dark Glass-Morphism for sidebar items */
+	.sidebar-glass {
+		background: rgba(11, 13, 21, 0.92);
+		backdrop-filter: blur(20px) saturate(200%);
+		-webkit-backdrop-filter: blur(20px) saturate(200%);
+		border-right: 1px solid rgba(255, 255, 255, 0.05);
+	}
+	.nav-item {
+		transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+		border-radius: 12px;
+		position: relative;
+		overflow: hidden;
+	}
+	.nav-item::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.05));
+		opacity: 0;
+		transition: opacity 0.3s ease;
+		border-radius: 12px;
+	}
+	.nav-item:hover::before {
+		opacity: 1;
+	}
+	.nav-item:hover {
+		transform: translateX(4px);
+		color: #ffffff;
+	}
+	.nav-item:hover svg {
+		stroke: #a78bfa;
+		transform: scale(1.05);
+	}
+	.nav-item svg {
+		transition: all 0.3s ease;
+		flex-shrink: 0;
+	}
+	.nav-item span {
+		position: relative;
+		z-index: 1;
+	}
+	.nav-item.active {
+		background: rgba(99, 102, 241, 0.15);
+		border: 1px solid rgba(99, 102, 241, 0.15);
+	}
+	.nav-item.active::before {
+		opacity: 1;
+	}
+	.nav-item.active svg {
+		stroke: #a78bfa;
+	}
+	.nav-item.logout:hover {
+		background: rgba(239, 68, 68, 0.15);
+		border: 1px solid rgba(239, 68, 68, 0.2);
+	}
+	.nav-item.logout:hover svg {
+		stroke: #f87171;
+	}
+	.nav-item.logout:hover::before {
+		background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.05));
+	}
+	.user-avatar {
+		background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+		border: 1px solid rgba(99, 102, 241, 0.15);
+		transition: all 0.3s ease;
+	}
+	.user-avatar:hover {
+		transform: scale(1.05);
+		border-color: rgba(99, 102, 241, 0.3);
+		box-shadow: 0 0 20px -8px rgba(99, 102, 241, 0.2);
+	}
+	.user-footer {
+		background: rgba(11, 13, 21, 0.6);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		border-top: 1px solid rgba(255, 255, 255, 0.05);
+	}
+	.divider {
+		border-top: 1px solid rgba(255, 255, 255, 0.05);
+	}
+	.nav-item .icon-wrapper {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 20px;
+		height: 20px;
+		flex-shrink: 0;
+	}
+</style>
+</head>
+<body>
+
+	<div th:fragment="sidebar"
+		class="sidebar-glass h-full flex flex-col">
+		<div class="flex-1 py-6 px-3 overflow-y-auto">
+			<nav>
+				<ul class="space-y-1">
+					<li>
+						<a th:href="@{/user/dashboard}"
+						class="nav-item flex items-center px-3 py-2.5 text-gray-300 hover:text-white transition-all duration-200">
+							<span class="icon-wrapper">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor"
+									viewBox="0 0 24 24">
+									<path stroke-linecap="round"
+										stroke-linejoin="round" stroke-width="2"
+										d="M10 6.025A7.5 7.5 0 1 0 17.975 14H10V6.025Z" />
+									<path stroke-linecap="round"
+										stroke-linejoin="round" stroke-width="2"
+										d="M13.5 3c-.169 0-.334.014-.5.025V11h7.975c.011-.166.025-.331.025-.5A7.5 7.5 0 0 0 13.5 3Z" />
+								</svg>
+							</span>
+							<span class="ml-3 flex-1">Dashboard</span>
+						</a>
+					</li>
+					
+					<li>
+						<a th:href="@{/user/profile}"
+						class="nav-item flex items-center px-3 py-2.5 text-gray-300 hover:text-white transition-all duration-200">
+							<span class="icon-wrapper">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor"
+									viewBox="0 0 24 24">
+									<path stroke-linecap="round"
+										stroke-linejoin="round" stroke-width="2"
+										d="M15 5v14M9 5v14M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" />
+								</svg>
+							</span>
+							<span class="ml-3 flex-1">Profile</span>
+						</a>
+					</li>
+					
+					<li>
+						<a th:href="@{/services}"
+						class="nav-item flex items-center px-3 py-2.5 text-gray-300 hover:text-white transition-all duration-200">
+							<span class="icon-wrapper">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor"
+									viewBox="0 0 24 24">
+									<path stroke-linecap="round"
+										stroke-linejoin="round" stroke-width="2"
+										d="M4 13h3.439a.991.991 0 0 1 .908.6 3.978 3.978 0 0 0 7.306 0 .99.99 0 0 1 .908-.6H20M4 13v6a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-6M4 13l2-9h12l2 9M9 7h6m-7 3h8" />
+								</svg>
+							</span>
+							<span class="ml-3 flex-1">Services</span>
+						</a>
+					</li>
+					
+					<li>
+						<a th:href="@{/user/contacts/contact_list}"
+						class="nav-item flex items-center px-3 py-2.5 text-gray-300 hover:text-white transition-all duration-200">
+							<span class="icon-wrapper">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor"
+									viewBox="0 0 24 24">
+									<path stroke-linecap="round"
+										stroke-linejoin="round" stroke-width="2"
+										d="M16 19h4a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-2m-2.236-4a3 3 0 1 0 0-4M3 18v-1a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm8-10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+								</svg>
+							</span>
+							<span class="ml-3 flex-1">Contacts List</span>
+						</a>
+					</li>
+
+					<li>
+						<a th:href="@{/user/contacts/add}"
+						class="nav-item flex items-center px-3 py-2.5 text-gray-300 hover:text-white transition-all duration-200">
+							<span class="icon-wrapper">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor"
+									viewBox="0 0 18 20">
+									<path stroke="currentColor" stroke-linecap="round"
+										stroke-linejoin="round" stroke-width="2"
+										d="M4 4H1m3 4H1m3 4H1m3 4H1m6.071.286a3.429 3.429 0 1 1 6.858 0M4 1h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Zm9 6.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" />
+								</svg>
+							</span>
+							<span class="ml-3 flex-1">Add Contact</span>
+						</a>
+					</li>
+
+					<li class="pt-4 mt-4 divider ">
+						<a data-th-href="@{'/do-logout'}"
+						class="nav-item logout flex items-center px-3 py-2.5 text-gray-300 hover:text-white transition-all duration-200">
+							<span class="icon-wrapper">
+								<svg class="w-5 h-5" fill="none" stroke="currentColor"
+									viewBox="0 0 24 24">
+									<path stroke-linecap="round"
+										stroke-linejoin="round" stroke-width="2"
+										d="M16 12H4m12 0-4 4m4-4-4-4m3-4h2a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-2" />
+								</svg>
+							</span>
+							<span class=" ml-3 flex-1  ">Sign Out</span>
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
+
+		<!-- User Profile Footer -->
+		<div class="user-footer p-4">
+			<div class="flex items-center space-x-3">
+				<div
+					class="user-avatar w-9 h-9 rounded-full flex items-center justify-center shadow-md">
+					<span class="text-white text-sm font-bold">JD</span>
+				</div>
+				<div class="flex-1 min-w-0">
+					<p class="text-sm font-medium text-white truncate">John Doe</p>
+					<p class="text-xs text-gray-400 truncate">john@example.com</p>
+				</div>
+				<!-- Optional status indicator -->
+				<div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+			</div>
+		</div>
+	</div>
+
+</body>
+</html>
